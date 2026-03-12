@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OBAÏA PARIS | Tapis à langer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner container">
+        <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+        </button>
+        <a class="logo" href="index.html" aria-label="OBAÏA PARIS">
+          <span class="logo-word">OBAÏA</span>
+          <span class="logo-city">PARIS</span>
+        </a>
+        <nav class="site-nav" id="siteNav">
+          <a href="index.html">ACCUEIL</a>
+          <a href="sac.html">LE SAC</a>
+          <a class="active" href="accessoires.html">ACCESSOIRES</a>
+          <a href="histoire.html">NOTRE HISTOIRE</a>
+          <a class="nav-cart" href="#" aria-label="Panier">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7h2l2.2 8.5h8.8l2-6H8.6M10 19a1 1 0 1 0 0 0.01M17 19a1 1 0 1 0 0 0.01" />
+            </svg>
+            <span class="cart-count" aria-label="Articles dans le panier">0</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="product-page">
+      <section class="section product-hero reveal">
+        <div class="container product-grid">
+          <div class="product-gallery">
+            <div class="product-main">
+              <img id="productMainImage" src="images/accessory-3-noir.webp" alt="Tapis à langer Noir" />
+            </div>
+            <div class="thumbs">
+              <button class="thumb-button active" type="button" data-target="productMainImage" data-image="images/accessory-3-noir.webp">
+                <img src="images/accessory-3-noir.webp" alt="Tapis à langer Noir" />
+              </button>
+              <button class="thumb-button" type="button" data-target="productMainImage" data-image="images/accessory-3-marron.webp">
+                <img src="images/accessory-3-marron.webp" alt="Tapis à langer Marron" />
+              </button>
+              <button class="thumb-button" type="button" data-target="productMainImage" data-image="images/accessory-3-beige.webp">
+                <img src="images/accessory-3-beige.webp" alt="Tapis à langer Beige" />
+              </button>
+            </div>
+          </div>
+
+          <div class="product-details">
+            <p class="eyebrow">Collection Accessoires</p>
+            <h1>Tapis à langer</h1>
+            <p class="price">39 €</p>
+            <p class="product-description">
+              Un tapis à langer nomade pensé pour les déplacements. Compact une fois plié, confortable une fois
+              ouvert.
+            </p>
+
+            <div class="product-options">
+              <p class="option-title">Couleur</p>
+              <div class="variant-options">
+                <button class="variant-pill active" type="button" data-target="productMainImage" data-image="images/accessory-3-noir.webp">
+                  Noir
+                </button>
+                <button class="variant-pill" type="button" data-target="productMainImage" data-image="images/accessory-3-marron.webp">
+                  Marron
+                </button>
+                <button class="variant-pill" type="button" data-target="productMainImage" data-image="images/accessory-3-beige.webp">
+                  Beige
+                </button>
+              </div>
+            </div>
+
+            <button id="addToCartButton" class="btn btn-dark full" type="button">Ajouter au panier</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section benefit-strip reveal">
+        <div class="container strip-grid">
+          <p>Ouverture rapide</p>
+          <p>Surface confortable</p>
+          <p>Facile à nettoyer</p>
+          <p>Format voyage</p>
+        </div>
+      </section>
+
+      <section class="section editorial-note reveal">
+        <div class="container narrow">
+          <p>
+            Le tapis à langer OBAÏA PARIS accompagne les sorties avec la même exigence que le sac Alba: une
+            esthétique sobre et une utilité immédiate.
+          </p>
+        </div>
+      </section>
+
+      <section class="section reveal">
+        <div class="container lifestyle-block">
+          <img src="images/lifestyle-1.jpg" alt="Lifestyle OBAÏA PARIS" />
+        </div>
+      </section>
+    </main>
+
+    <div class="sticky-cart" id="stickyCart" aria-hidden="true">
+      <div class="sticky-cart-info">
+        <p class="sticky-cart-name">Tapis à langer</p>
+        <p class="sticky-cart-meta">39&nbsp;&euro; &middot; Couleur: <span id="stickySelectedColor">Noir</span></p>
+      </div>
+      <button id="stickyAddToCartButton" class="btn btn-dark" type="button">Ajouter au panier</button>
+    </div>
+
+    <section class="trust-section">
+      <div class="container trust-grid">
+        <article class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3l3 3v3h-6zM7 18a1.5 1.5 0 1 0 0.01 0M17 18a1.5 1.5 0 1 0 0.01 0"/></svg>
+          </span>
+          <h3>Livraison gratuite en Europe</h3>
+          <p>Expédition rapide et suivie.</p>
+        </article>
+        <article class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M5 7h14M7 4v3m10-3v3M4 10h16v10H4zM9 14l2 2 4-4"/></svg>
+          </span>
+          <h3>Retours sous 30 jours</h3>
+          <p>Processus simple et sans friction.</p>
+        </article>
+        <article class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12h6"/></svg>
+          </span>
+          <h3>Paiement sécurisé</h3>
+          <p>Données protégées et cryptées.</p>
+        </article>
+        <article class="trust-item">
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 2l2.2 2.6 3.4-.2.8 3.3 3 1.5-1.7 2.9 1.7 2.9-3 1.5-.8 3.3-3.4-.2L12 22l-2.2-2.6-3.4.2-.8-3.3-3-1.5L4.3 12 2.6 9.1l3-1.5.8-3.3 3.4.2zM9.5 12.5l1.7 1.7 3.5-3.5"/></svg>
+          </span>
+          <h3>Garantie 2 ans</h3>
+          <p>Qualité conçue pour durer.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container footer-top">
+        <div class="footer-newsletter">
+          <p class="footer-title">Newsletter</p>
+          <p class="footer-copy">Recevez les nouveautés OBAÏA PARIS en avant-première.</p>
+          <form class="newsletter-form">
+            <input type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" />
+            <button type="submit" class="btn btn-outline">S'inscrire</button>
+          </form>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <p class="footer-title">AIDE</p>
+            <a href="#">FAQ</a>
+            <a href="#">Livraison</a>
+            <a href="#">Retours</a>
+            <a href="#">Contact</a>
+          </div>
+          <div class="footer-column">
+            <p class="footer-title">ENTREPRISE</p>
+            <a href="histoire.html">Notre histoire</a>
+            <a href="#">Journal</a>
+            <a href="#">Engagement</a>
+          </div>
+          <div class="footer-column">
+            <p class="footer-title">LÉGAL</p>
+            <a href="#">CGV</a>
+            <a href="#">Politique de confidentialité</a>
+            <a href="#">Mentions légales</a>
+          </div>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="Pinterest">PI</a>
+          <a href="#" aria-label="TikTok">TT</a>
+        </div>
+        <p class="copyright">&copy; 2026 OBAÏA PARIS. Tous droits réservés.</p>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
