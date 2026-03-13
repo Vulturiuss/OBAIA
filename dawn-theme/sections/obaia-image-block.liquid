@@ -1,0 +1,59 @@
+<section class="section reveal">
+  <div class="container {{ section.settings.container_class }}">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 2200
+        | image_tag: loading: 'lazy', alt: section.settings.alt_text
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OBAIA Image Block",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "alt_text",
+      "label": "Alt text",
+      "default": "Lifestyle OBAIA PARIS"
+    },
+    {
+      "type": "select",
+      "id": "container_class",
+      "label": "Container class",
+      "default": "lifestyle-block",
+      "options": [
+        {
+          "value": "lifestyle-block",
+          "label": "Lifestyle"
+        },
+        {
+          "value": "full-width-image",
+          "label": "Full width"
+        },
+        {
+          "value": "story-media",
+          "label": "Story media"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OBAIA Image Block"
+    }
+  ]
+}
+{% endschema %}

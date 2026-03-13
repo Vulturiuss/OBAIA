@@ -10,99 +10,114 @@
 {
   "sections": {
     "main": {
-      "type": "main-product",
+      "type": "obaia-main-product",
+      "settings": {
+        "eyebrow": "Collection Signature",
+        "empty_description": "Un sac a langer premium pense comme un objet de style.",
+        "gallery_images_limit": 3,
+        "show_sticky_cart": true
+      }
+    },
+    "benefits": {
+      "type": "obaia-product-benefits",
       "blocks": {
-        "vendor": {
-          "type": "text",
+        "benefit_1": {
+          "type": "benefit",
           "settings": {
-            "text": "{{ product.vendor }}",
-            "text_style": "uppercase"
+            "text": "Grande capacite"
           }
         },
-        "title": {
-          "type": "title",
-          "settings": {}
-        },
-        "price": {
-          "type": "price",
-          "settings": {}
-        },
-        "variant_picker": {
-          "type": "variant_picker",
+        "benefit_2": {
+          "type": "benefit",
           "settings": {
-            "picker_type": "button",
-            "swatch_shape": "circle"
+            "text": "Compartiments intelligents"
           }
         },
-        "quantity_selector": {
-          "type": "quantity_selector",
-          "settings": {}
-        },
-        "buy_buttons": {
-          "type": "buy_buttons",
+        "benefit_3": {
+          "type": "benefit",
           "settings": {
-            "show_dynamic_checkout": true,
-            "show_gift_card_recipient": true
+            "text": "Attaches poussette"
           }
         },
-        "description": {
-          "type": "description",
-          "settings": {}
-        },
-        "share": {
-          "type": "share",
+        "benefit_4": {
+          "type": "benefit",
           "settings": {
-            "share_label": "Share"
+            "text": "Materiaux premium"
           }
         }
       },
       "block_order": [
-        "vendor",
-        "title",
-        "price",
-        "variant_picker",
-        "quantity_selector",
-        "buy_buttons",
-        "description",
-        "share"
+        "benefit_1",
+        "benefit_2",
+        "benefit_3",
+        "benefit_4"
       ],
+      "settings": {}
+    },
+    "editorial": {
+      "type": "obaia-product-editorial",
       "settings": {
-        "enable_sticky_info": true,
-        "color_scheme": "scheme-1",
-        "media_size": "large",
-        "constrain_to_viewport": true,
-        "media_fit": "contain",
-        "gallery_layout": "stacked",
-        "mobile_thumbnails": "hide",
-        "media_position": "left",
-        "image_zoom": "lightbox",
-        "hide_variants": true,
-        "enable_video_looping": false,
-        "padding_top": 36,
-        "padding_bottom": 12
+        "text": "OBAIA PARIS imagine des pieces fonctionnelles qui s'inscrivent dans un vestiaire de vie. Le sac Alba associe lignes pures, volume maitrise et finitions exigeantes."
       }
     },
-    "related-products": {
-      "type": "related-products",
+    "lifestyle": {
+      "type": "obaia-image-block",
       "settings": {
-        "heading": "You may also like",
-        "heading_size": "h2",
-        "products_to_show": 4,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "color_scheme": "scheme-1",
-        "image_ratio": "square",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "padding_top": 36,
-        "padding_bottom": 28
+        "image": "",
+        "alt_text": "Lifestyle OBAIA PARIS",
+        "container_class": "lifestyle-block"
       }
+    },
+    "trust": {
+      "type": "obaia-trust",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison gratuite en Europe",
+            "text": "Expedition rapide et suivie."
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "calendar",
+            "title": "Retours sous 30 jours",
+            "text": "Processus simple et sans friction."
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Paiement securise",
+            "text": "Donnees protegees et cryptees."
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "badge",
+            "title": "Garantie 2 ans",
+            "text": "Qualite concue pour durer."
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {}
     }
   },
   "order": [
     "main",
-    "related-products"
+    "benefits",
+    "editorial",
+    "lifestyle",
+    "trust"
   ]
 }

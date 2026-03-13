@@ -10,14 +10,70 @@
 {
   "sections": {
     "main": {
-      "type": "main-page",
+      "type": "obaia-history-page",
       "settings": {
-        "padding_top": 28,
-        "padding_bottom": 28
+        "eyebrow": "Maison OBAIA PARIS",
+        "heading": "Notre Histoire",
+        "block_one_heading": "Une origine intime",
+        "block_one_text": "OBAIA PARIS est nee d'un besoin simple: reconcilier esthetisme et usage dans les objets du quotidien parental.",
+        "block_one_image": "",
+        "wide_image": "",
+        "block_two_heading": "Inspiration parisienne",
+        "block_two_text": "Les volumes architecturaux, la douceur des matieres naturelles et la sobriete des silhouettes parisiennes nourrissent chaque detail de nos creations.",
+        "block_two_image": "",
+        "vision_heading": "Une vision pour les parents modernes",
+        "vision_text": "Nous imaginons une garde-robe d'accessoires premium, ou la fonctionnalite devient elegance.",
+        "button_label": "Decouvrir le sac Alba",
+        "button_link": "shopify://collections/all"
       }
+    },
+    "trust": {
+      "type": "obaia-trust",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison gratuite en Europe",
+            "text": "Expedition rapide et suivie."
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "calendar",
+            "title": "Retours sous 30 jours",
+            "text": "Processus simple et sans friction."
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Paiement securise",
+            "text": "Donnees protegees et cryptees."
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "badge",
+            "title": "Garantie 2 ans",
+            "text": "Qualite concue pour durer."
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "main"
+    "main",
+    "trust"
   ]
 }

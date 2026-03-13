@@ -1,0 +1,203 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+  assign image_media = product.media | where: 'media_type', 'image'
+  assign featured_alt = featured_media.alt | default: product.title
+  assign option = product.options_with_values.first
+  assign option_index = 0
+  assign current_option_value = current_variant.option1
+  if option
+    assign option_index = option.position | minus: 1
+    if option_index == 1
+      assign current_option_value = current_variant.option2
+    elsif option_index == 2
+      assign current_option_value = current_variant.option3
+    endif
+  endif
+-%}
+
+<div class="product-page">
+  <section class="section product-hero reveal">
+    <div class="container product-grid">
+      <div class="product-gallery">
+        <div class="product-main">
+          {%- if featured_media != blank -%}
+            {{
+              featured_media
+              | image_url: width: 1600
+              | image_tag:
+                id: 'productMainImage',
+                alt: featured_alt,
+                loading: 'eager'
+            }}
+          {%- elsif product.featured_image != blank -%}
+            {%- assign featured_product_alt = product.featured_image.alt | default: product.title -%}
+            {{
+              product.featured_image
+              | image_url: width: 1600
+              | image_tag:
+                id: 'productMainImage',
+                alt: featured_product_alt,
+                loading: 'eager'
+            }}
+          {%- else -%}
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </div>
+        {%- if image_media.size > 1 -%}
+          <div class="thumbs">
+            {%- for media in image_media limit: section.settings.gallery_images_limit -%}
+              {%- assign thumb_alt = media.alt | default: product.title -%}
+              <button
+                class="thumb-button{% if media.id == featured_media.id or featured_media == blank and forloop.first %} active{% endif %}"
+                type="button"
+                data-target="productMainImage"
+                data-image="{{ media | image_url: width: 1600 }}"
+              >
+                {{ media | image_url: width: 220 | image_tag: alt: thumb_alt, loading: 'lazy' }}
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-details">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        <h1>{{ product.title }}</h1>
+        <p class="price" data-product-price>{{ current_variant.price | money }}</p>
+
+        <p class="product-description">
+          {%- if product.description != blank -%}
+            {{ product.description | strip_html }}
+          {%- else -%}
+            {{ section.settings.empty_description }}
+          {%- endif -%}
+        </p>
+
+        {%- if product.has_only_default_variant == false and option != blank -%}
+          <div class="product-options">
+            <p class="option-title">{{ option.name }}</p>
+            <div class="variant-options">
+              {%- for value in option.values -%}
+                {%- assign variant_for_value = nil -%}
+                {%- for variant in product.variants -%}
+                  {%- if option_index == 0 -%}
+                    {%- if variant.option1 == value -%}
+                      {%- assign variant_for_value = variant -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- elsif option_index == 1 -%}
+                    {%- if variant.option2 == value -%}
+                      {%- assign variant_for_value = variant -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- elsif option_index == 2 -%}
+                    {%- if variant.option3 == value -%}
+                      {%- assign variant_for_value = variant -%}
+                      {%- break -%}
+                    {%- endif -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if variant_for_value == nil -%}
+                  {%- assign variant_for_value = current_variant -%}
+                {%- endif -%}
+                {%- assign variant_media = variant_for_value.featured_media | default: featured_media -%}
+                <button
+                  class="variant-pill{% if current_option_value == value %} active{% endif %}"
+                  type="button"
+                  data-target="productMainImage"
+                  data-image="{{ variant_media | image_url: width: 1600 }}"
+                  data-variant-id="{{ variant_for_value.id }}"
+                  data-variant-input="productVariantInput-{{ section.id }}"
+                  data-variant-price="{{ variant_for_value.price | money | escape }}"
+                >
+                  {{ value }}
+                </button>
+              {%- endfor -%}
+            </div>
+          </div>
+        {%- endif -%}
+
+        <form method="post" action="{{ routes.cart_add_url }}" id="obaiaProductForm-{{ section.id }}">
+          <input type="hidden" id="productVariantInput-{{ section.id }}" name="id" value="{{ current_variant.id }}">
+          <input type="hidden" name="quantity" value="1">
+        </form>
+        <button
+          id="addToCartButton"
+          class="btn btn-dark full"
+          type="submit"
+          form="obaiaProductForm-{{ section.id }}"
+          {% unless current_variant.available %}
+            disabled
+          {% endunless %}
+        >
+          Ajouter au panier
+        </button>
+      </div>
+    </div>
+  </section>
+</div>
+
+{%- if section.settings.show_sticky_cart -%}
+  <div class="sticky-cart" id="stickyCart" aria-hidden="true">
+    <div class="sticky-cart-info">
+      <p class="sticky-cart-name">{{ product.title }}</p>
+      <p class="sticky-cart-meta">
+        <span data-product-price>{{ current_variant.price | money }}</span>
+        {%- if option != blank -%}
+          &middot; {{ option.name }}: <span id="stickySelectedColor">{{ current_option_value }}</span>
+        {%- endif -%}
+      </p>
+    </div>
+    <button
+      id="stickyAddToCartButton"
+      class="btn btn-dark"
+      type="submit"
+      form="obaiaProductForm-{{ section.id }}"
+      {% unless current_variant.available %}
+        disabled
+      {% endunless %}
+    >
+      Ajouter au panier
+    </button>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "OBAIA Main Product",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Collection Signature"
+    },
+    {
+      "type": "textarea",
+      "id": "empty_description",
+      "label": "Fallback description",
+      "default": "Un produit premium pense pour accompagner les journees des parents modernes."
+    },
+    {
+      "type": "range",
+      "id": "gallery_images_limit",
+      "label": "Gallery images",
+      "min": 3,
+      "max": 8,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sticky_cart",
+      "label": "Show sticky cart",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

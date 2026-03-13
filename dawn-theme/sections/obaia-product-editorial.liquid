@@ -1,0 +1,26 @@
+<section class="section editorial-note reveal">
+  <div class="container narrow">
+    <p>{{ section.settings.text }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OBAIA Product Editorial",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "text",
+      "label": "Text",
+      "default": "OBAIA PARIS imagine des pieces fonctionnelles qui s'inscrivent dans un vestiaire de vie."
+    }
+  ],
+  "presets": [
+    {
+      "name": "OBAIA Product Editorial"
+    }
+  ]
+}
+{% endschema %}

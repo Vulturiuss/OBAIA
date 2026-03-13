@@ -1,0 +1,148 @@
+<section class="trust-section">
+  <div class="container trust-grid">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <article class="trust-item" {{ block.shopify_attributes }}>
+          <span class="trust-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              {%- case block.settings.icon -%}
+                {%- when 'truck' -%}
+                  <path d="M3 7h11v9H3zM14 10h3l3 3v3h-6zM7 18a1.5 1.5 0 1 0 0.01 0M17 18a1.5 1.5 0 1 0 0.01 0"/>
+                {%- when 'calendar' -%}
+                  <path d="M5 7h14M7 4v3m10-3v3M4 10h16v10H4zM9 14l2 2 4-4"/>
+                {%- when 'shield' -%}
+                  <path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12h6"/>
+                {%- else -%}
+                  <path d="M12 2l2.2 2.6 3.4-.2.8 3.3 3 1.5-1.7 2.9 1.7 2.9-3 1.5-.8 3.3-3.4-.2L12 22l-2.2-2.6-3.4.2-.8-3.3-3-1.5L4.3 12 2.6 9.1l3-1.5.8-3.3 3.4.2zM9.5 12.5l1.7 1.7 3.5-3.5"/>
+              {%- endcase -%}
+            </svg>
+          </span>
+          <h3>{{ block.settings.title }}</h3>
+          <p>{{ block.settings.text }}</p>
+        </article>
+      {%- endfor -%}
+    {%- else -%}
+      <article class="trust-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 7h11v9H3zM14 10h3l3 3v3h-6zM7 18a1.5 1.5 0 1 0 0.01 0M17 18a1.5 1.5 0 1 0 0.01 0"/></svg>
+        </span>
+        <h3>Livraison gratuite en Europe</h3>
+        <p>Expedition rapide et suivie.</p>
+      </article>
+      <article class="trust-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 7h14M7 4v3m10-3v3M4 10h16v10H4zM9 14l2 2 4-4"/></svg>
+        </span>
+        <h3>Retours sous 30 jours</h3>
+        <p>Processus simple et sans friction.</p>
+      </article>
+      <article class="trust-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6zM9 12h6"/></svg>
+        </span>
+        <h3>Paiement securise</h3>
+        <p>Donnees protegees et cryptees.</p>
+      </article>
+      <article class="trust-item">
+        <span class="trust-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2l2.2 2.6 3.4-.2.8 3.3 3 1.5-1.7 2.9 1.7 2.9-3 1.5-.8 3.3-3.4-.2L12 22l-2.2-2.6-3.4.2-.8-3.3-3-1.5L4.3 12 2.6 9.1l3-1.5.8-3.3 3.4.2zM9.5 12.5l1.7 1.7 3.5-3.5"/></svg>
+        </span>
+        <h3>Garantie 2 ans</h3>
+        <p>Qualite concue pour durer.</p>
+      </article>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OBAIA Trust",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "default": "truck",
+          "options": [
+            {
+              "value": "truck",
+              "label": "Truck"
+            },
+            {
+              "value": "calendar",
+              "label": "Calendar"
+            },
+            {
+              "value": "shield",
+              "label": "Shield"
+            },
+            {
+              "value": "badge",
+              "label": "Badge"
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Livraison gratuite en Europe"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Expedition rapide et suivie."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OBAIA Trust",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison gratuite en Europe",
+            "text": "Expedition rapide et suivie."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "calendar",
+            "title": "Retours sous 30 jours",
+            "text": "Processus simple et sans friction."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Paiement securise",
+            "text": "Donnees protegees et cryptees."
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "badge",
+            "title": "Garantie 2 ans",
+            "text": "Qualite concue pour durer."
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

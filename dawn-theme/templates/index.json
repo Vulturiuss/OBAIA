@@ -9,22 +9,29 @@
  */
 {
   "sections": {
-    "image_banner": {
+    "hero": {
       "type": "image-banner",
       "blocks": {
-        "heading": {
+        "hero_heading": {
           "type": "heading",
           "settings": {
-            "heading": "Browse our latest products",
+            "heading": "Le sac a langer reinvente",
             "heading_size": "h0"
           }
         },
-        "button": {
+        "hero_text": {
+          "type": "text",
+          "settings": {
+            "text": "Design parisien pour les parents modernes.",
+            "text_style": "body"
+          }
+        },
+        "hero_button": {
           "type": "buttons",
           "settings": {
-            "button_label_1": "Shop all",
+            "button_label_1": "Decouvrir le sac",
             "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
+            "button_style_secondary_1": false,
             "button_label_2": "",
             "button_link_2": "",
             "button_style_secondary_2": false
@@ -32,53 +39,330 @@
         }
       },
       "block_order": [
-        "heading",
-        "button"
+        "hero_heading",
+        "hero_text",
+        "hero_button"
       ],
       "settings": {
         "image_overlay_opacity": 40,
         "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
         "image_behavior": "none",
-        "desktop_content_alignment": "center",
+        "desktop_content_position": "bottom-left",
+        "desktop_content_alignment": "left",
+        "show_text_box": false,
         "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
         "stack_images_on_mobile": false,
+        "mobile_content_alignment": "left",
         "show_text_below": false
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "featured_product": {
+      "type": "featured-product",
+      "blocks": {
+        "signature_text": {
+          "type": "text",
+          "settings": {
+            "text": "Piece Signature",
+            "text_style": "uppercase"
+          }
+        },
+        "signature_title": {
+          "type": "title",
+          "settings": {
+            "heading_size": "h1"
+          }
+        },
+        "signature_price": {
+          "type": "price",
+          "settings": {}
+        },
+        "signature_variants": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "signature_buy": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false
+          }
+        },
+        "signature_description": {
+          "type": "text",
+          "settings": {
+            "text": "Une silhouette epuree, des details fonctionnels, et un format pense pour suivre toutes les journees des parents.",
+            "text_style": "subtitle"
+          }
+        }
+      },
+      "block_order": [
+        "signature_text",
+        "signature_title",
+        "signature_price",
+        "signature_variants",
+        "signature_buy",
+        "signature_description"
+      ],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
+        "product": "",
         "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
+        "secondary_background": false,
+        "media_size": "large",
+        "constrain_to_viewport": true,
+        "media_fit": "cover",
+        "media_position": "left",
+        "image_zoom": "none",
+        "hide_variants": false,
+        "enable_video_looping": true,
+        "padding_top": 36,
+        "padding_bottom": 20
+      }
+    },
+    "brand_statement": {
+      "type": "rich-text",
+      "blocks": {
+        "brand_text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Pense a Paris.<br/>Concu pour accompagner la vraie vie des parents.<br/>Elegant, spacieux et intemporel.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "brand_text"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 36,
         "padding_bottom": 36
       }
+    },
+    "brand_video": {
+      "type": "video",
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "enable_video_looping": true,
+        "video": "",
+        "video_url": "https://www.youtube.com/watch?v=_9VUPq3SxOc",
+        "cover_image": "",
+        "description": "Video OBAIA",
+        "full_width": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 0
+      }
+    },
+    "features_grid": {
+      "type": "multicolumn",
+      "blocks": {
+        "feature_1": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "01 Grande capacite",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "feature_2": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "02 Compartiments intelligents",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "feature_3": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "03 Attaches poussette",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        },
+        "feature_4": {
+          "type": "column",
+          "settings": {
+            "image": "",
+            "title": "04 Materiaux premium",
+            "text": "",
+            "link_label": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "feature_1",
+        "feature_2",
+        "feature_3",
+        "feature_4"
+      ],
+      "settings": {
+        "title": "",
+        "heading_size": "h1",
+        "image_width": "full",
+        "image_ratio": "adapt",
+        "button_label": "",
+        "button_link": "",
+        "columns_desktop": 4,
+        "column_alignment": "left",
+        "background_style": "none",
+        "color_scheme": "scheme-1",
+        "columns_mobile": "1",
+        "swipe_on_mobile": false,
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "lifestyle_gallery": {
+      "type": "collage",
+      "blocks": {
+        "gallery_1": {
+          "type": "image",
+          "settings": {
+            "image": ""
+          }
+        },
+        "gallery_2": {
+          "type": "image",
+          "settings": {
+            "image": ""
+          }
+        },
+        "gallery_3": {
+          "type": "image",
+          "settings": {
+            "image": ""
+          }
+        }
+      },
+      "block_order": [
+        "gallery_1",
+        "gallery_2",
+        "gallery_3"
+      ],
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "desktop_layout": "left",
+        "mobile_layout": "column",
+        "card_styles": "none",
+        "color_scheme": "scheme-1",
+        "padding_top": 20,
+        "padding_bottom": 20
+      }
+    },
+    "story_teaser": {
+      "type": "obaia-story",
+      "settings": {
+        "eyebrow": "Notre Histoire",
+        "heading": "Une vision nee a Paris.",
+        "text": "Un sac pense pour accompagner les parents modernes avec style.",
+        "button_label": "Decouvrir notre histoire",
+        "button_link": "shopify://pages/notre-histoire"
+      }
+    },
+    "cta_block": {
+      "type": "rich-text",
+      "blocks": {
+        "cta_heading": {
+          "type": "heading",
+          "settings": {
+            "heading": "Decouvrez le sac Alba",
+            "heading_size": "h1"
+          }
+        },
+        "cta_button": {
+          "type": "button",
+          "settings": {
+            "button_label": "Voir le produit",
+            "button_link": "shopify://collections/all",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "cta_heading",
+        "cta_button"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "scheme-1",
+        "full_width": true,
+        "padding_top": 20,
+        "padding_bottom": 40
+      }
+    },
+    "trust_icons": {
+      "type": "obaia-trust",
+      "blocks": {
+        "trust_1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Livraison gratuite en Europe",
+            "text": "Expedition rapide et suivie."
+          }
+        },
+        "trust_2": {
+          "type": "item",
+          "settings": {
+            "icon": "calendar",
+            "title": "Retours sous 30 jours",
+            "text": "Processus simple et sans friction."
+          }
+        },
+        "trust_3": {
+          "type": "item",
+          "settings": {
+            "icon": "shield",
+            "title": "Paiement securise",
+            "text": "Donnees protegees et cryptees."
+          }
+        },
+        "trust_4": {
+          "type": "item",
+          "settings": {
+            "icon": "badge",
+            "title": "Garantie 2 ans",
+            "text": "Qualite concue pour durer."
+          }
+        }
+      },
+      "block_order": [
+        "trust_1",
+        "trust_2",
+        "trust_3",
+        "trust_4"
+      ],
+      "settings": {}
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "featured_product",
+    "brand_statement",
+    "brand_video",
+    "features_grid",
+    "lifestyle_gallery",
+    "story_teaser",
+    "cta_block",
+    "trust_icons"
   ]
 }

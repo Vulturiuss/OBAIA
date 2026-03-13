@@ -1,0 +1,72 @@
+<section class="section list-hero reveal">
+  <div class="container narrow">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1>{{ section.settings.title | default: collection.title }}</h1>
+    {%- assign collection_copy = section.settings.description | default: collection.description -%}
+    {%- if collection_copy != blank -%}
+      <p>{{ collection_copy }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="container accessories-grid">
+    {%- for product in collection.products limit: section.settings.products_to_show -%}
+      <a class="accessory-card" href="{{ product.url }}">
+        {%- if product.featured_image != blank -%}
+          {%- assign accessory_alt = product.featured_image.alt | default: product.title -%}
+          {{
+            product.featured_image
+            | image_url: width: 900
+            | image_tag: alt: accessory_alt, loading: 'lazy'
+          }}
+        {%- else -%}
+          {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+        {%- endif -%}
+        <h2>{{ product.title }}</h2>
+        <p>{{ product.price | money }}</p>
+      </a>
+    {%- else -%}
+      <p>{{ 'sections.collection_template.empty' | t }}</p>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OBAIA Accessories Grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Collection Accessoires"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "Les essentiels"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Une selection d'accessoires concus pour completer le sac Alba avec la meme exigence."
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products to show",
+      "min": 3,
+      "max": 24,
+      "step": 1,
+      "default": 12
+    }
+  ]
+}
+{% endschema %}

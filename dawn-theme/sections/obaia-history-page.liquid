@@ -1,0 +1,170 @@
+<section class="section story-hero reveal">
+  <div class="container narrow">
+    {%- if section.settings.eyebrow != blank -%}
+      <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+    {%- endif -%}
+    <h1>{{ section.settings.heading | default: page.title }}</h1>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="container story-section">
+    <div>
+      <h2>{{ section.settings.block_one_heading }}</h2>
+      <p>{{ section.settings.block_one_text }}</p>
+    </div>
+    <div class="story-media">
+      {%- if section.settings.block_one_image != blank -%}
+        {{
+          section.settings.block_one_image
+          | image_url: width: 1400
+          | image_tag: loading: 'lazy', alt: section.settings.block_one_heading
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="container full-width-image">
+    {%- if section.settings.wide_image != blank -%}
+      {{
+        section.settings.wide_image
+        | image_url: width: 2000
+        | image_tag: loading: 'lazy', alt: section.settings.block_two_heading
+      }}
+    {%- else -%}
+      {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="container story-section reverse">
+    <div>
+      <h2>{{ section.settings.block_two_heading }}</h2>
+      <p>{{ section.settings.block_two_text }}</p>
+    </div>
+    <div class="story-media">
+      {%- if section.settings.block_two_image != blank -%}
+        {{
+          section.settings.block_two_image
+          | image_url: width: 1400
+          | image_tag: loading: 'lazy', alt: section.settings.block_two_heading
+        }}
+      {%- else -%}
+        {{ 'image' | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+  <div class="container narrow story-vision">
+    <h2>{{ section.settings.vision_heading }}</h2>
+    <p>{{ section.settings.vision_text }}</p>
+    {%- if section.settings.button_label != blank -%}
+      <a
+        class="btn btn-dark"
+        {% if section.settings.button_link != blank %}
+          href="{{ section.settings.button_link }}"
+        {% else %}
+          role="link" aria-disabled="true"
+        {% endif %}
+      >
+        {{ section.settings.button_label }}
+      </a>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OBAIA History Page",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Maison OBAIA PARIS"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Notre Histoire"
+    },
+    {
+      "type": "text",
+      "id": "block_one_heading",
+      "label": "Section 1 heading",
+      "default": "Une origine intime"
+    },
+    {
+      "type": "textarea",
+      "id": "block_one_text",
+      "label": "Section 1 text",
+      "default": "OBAIA PARIS est nee d'un besoin simple: reconcilier esthetisme et usage dans les objets du quotidien parental."
+    },
+    {
+      "type": "image_picker",
+      "id": "block_one_image",
+      "label": "Section 1 image"
+    },
+    {
+      "type": "image_picker",
+      "id": "wide_image",
+      "label": "Middle wide image"
+    },
+    {
+      "type": "text",
+      "id": "block_two_heading",
+      "label": "Section 2 heading",
+      "default": "Inspiration parisienne"
+    },
+    {
+      "type": "textarea",
+      "id": "block_two_text",
+      "label": "Section 2 text",
+      "default": "Les volumes architecturaux, la douceur des matieres naturelles et la sobriete des silhouettes parisiennes nourrissent chaque detail de nos creations."
+    },
+    {
+      "type": "image_picker",
+      "id": "block_two_image",
+      "label": "Section 2 image"
+    },
+    {
+      "type": "text",
+      "id": "vision_heading",
+      "label": "Vision heading",
+      "default": "Une vision pour les parents modernes"
+    },
+    {
+      "type": "textarea",
+      "id": "vision_text",
+      "label": "Vision text",
+      "default": "Nous imaginons une garde-robe d'accessoires premium, ou la fonctionnalite devient elegance."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Decouvrir le sac Alba"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "OBAIA History Page"
+    }
+  ]
+}
+{% endschema %}

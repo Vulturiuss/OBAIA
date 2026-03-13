@@ -1,0 +1,69 @@
+<section class="section benefit-strip reveal">
+  <div class="container strip-grid">
+    {%- if section.blocks.size > 0 -%}
+      {%- for block in section.blocks -%}
+        <p {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+      {%- endfor -%}
+    {%- else -%}
+      <p>Grande capacite</p>
+      <p>Compartiments intelligents</p>
+      <p>Attaches poussette</p>
+      <p>Materiaux premium</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "OBAIA Product Benefits",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Grande capacite"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "OBAIA Product Benefits",
+      "blocks": [
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Grande capacite"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Compartiments intelligents"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Attaches poussette"
+          }
+        },
+        {
+          "type": "benefit",
+          "settings": {
+            "text": "Materiaux premium"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
